@@ -156,6 +156,50 @@ TRUST_PROXY=1             # 在 Caddy/Nginx 后面时设 1
 https://your-demo.example.com/?demo=your-code
 ```
 
+### 可复用 Docker 镜像
+
+`main` 每次推送都会由 GitHub Actions 构建并发布镜像（`.github/workflows/docker-publish.yml`）：
+
+```text
+ghcr.io/shengguowei/ai-rag:latest
+```
+
+任何装了 Docker 的机器都可以直接跑：
+
+```bash
+docker pull ghcr.io/shengguowei/ai-rag:latest
+
+docker run -d --name ai-kb-rag --restart unless-stopped \
+  -p 8080:8000 \
+  --env-file .env \
+  -e PORT=8000 \
+  -e DEMO_MODE=1 \
+  -e DEMO_TOKEN=your-code \
+  ghcr.io/shengguowei/ai-rag:latest
+```
+
+或只用镜像的 Compose：
+
+```bash
+DEMO_TOKEN=your-code APP_PORT=8080 \
+  docker compose -f compose.deploy.yaml up -d
+```
+
+Windows 一键：
+
+```powershell
+$env:DEMO_TOKEN="your-code"
+.\scripts\deploy.ps1 -Port 8080
+```
+
+Linux/macOS：
+
+```bash
+DEMO_TOKEN=your-code ./scripts/deploy.sh
+```
+
+> GHCR 包默认可能是 private。公开给访问者/托管平台拉取时，到 GitHub 的 Packages 页面把 `ai-rag` 设为 public；private 包需要先 `docker login ghcr.io`。
+
 Hugging Face Spaces 选 Docker Space，配好 Secret/Variable 即可；完整步骤、离线镜像、上线检查清单见 [`docs/DEPLOY.md`](docs/DEPLOY.md)。
 
 > 麦克风只在 `localhost` 或 HTTPS 下可用；局域网 `http://IP:8000` 会被浏览器禁用。

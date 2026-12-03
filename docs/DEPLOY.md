@@ -29,7 +29,44 @@ docker run --rm -p 8000:8000 \
 docker build --build-arg HF_ENDPOINT=https://huggingface.co -t ai-kb-rag:local .
 ```
 
-## 3. Hugging Face Spaces（推荐公开 Demo）
+## 3. 用已构建好的镜像（推荐复用）
+
+GitHub Actions 在每次 `main` 推送时构建并发布：
+
+```text
+ghcr.io/shengguowei/ai-rag:latest
+```
+
+任何 Docker 主机：
+
+```bash
+docker pull ghcr.io/shengguowei/ai-rag:latest
+docker run -d --name ai-kb-rag --restart unless-stopped \
+  -p 8080:8000 \
+  --env-file .env \
+  -e PORT=8000 \
+  -e DEMO_MODE=1 \
+  -e DEMO_TOKEN=your-code \
+  ghcr.io/shengguowei/ai-rag:latest
+```
+
+或只用镜像的 Compose：
+
+```bash
+DEMO_TOKEN=your-code APP_PORT=8080 \
+  docker compose -f compose.deploy.yaml up -d
+```
+
+Windows：
+
+```powershell
+$env:DEMO_TOKEN="your-code"
+.\scripts\deploy.ps1 -Port 8080
+```
+
+> GHCR 包默认可能是 private；到 GitHub Packages 把 `ai-rag` 设为 public，或在目标机器 `docker login ghcr.io`。镜像内已包含索引与嵌入模型，运行期不需要重建。
+
+## 4. Hugging Face Spaces（公开 Demo）
 
 1. 新建 **Docker Space**，连接 GitHub 仓库。
 2. 在 Space 的 **Settings → Variables and secrets** 添加：
@@ -42,7 +79,7 @@ docker build --build-arg HF_ENDPOINT=https://huggingface.co -t ai-kb-rag:local .
 
 > HF Spaces 免费 CPU 约 2 vCPU / 16GB，够跑 bge-small；如果构建时访问 Hugging Face 失败，把 `HF_ENDPOINT` 改成 `https://hf-mirror.com` 或使用预构建镜像。
 
-## 4. VPS / 其他机器（Docker Compose）
+## 5. VPS / 其他机器（Docker Compose）
 
 ```bash
 git clone <repo>
@@ -77,7 +114,7 @@ docker run -d -p 8000:8000 --env-file .env ai-kb-rag:offline
 
 索引和模型已在镜像内；运行期不需要联网（LLM API 除外）。
 
-## 5. 环境变量
+## 6. 环境变量
 
 | 变量 | 说明 | 公开 Demo 建议 |
 |---|---|---|
@@ -88,7 +125,7 @@ docker run -d -p 8000:8000 --env-file .env ai-kb-rag:offline
 | `PORT` | 监听端口 | HF 设 `7860`，VPS 设 `8000` |
 | `HF_ENDPOINT` | 模型下载源 | 国内 `https://hf-mirror.com` |
 
-## 6. 上线检查清单
+## 7. 上线检查清单
 
 - [ ] Key 已轮换，且只存在于平台 Secret / `.env`，没有进 Git。
 - [ ] `DEMO_TOKEN` 已设置；输入错误时返回 401。
@@ -100,7 +137,7 @@ docker run -d -p 8000:8000 --env-file .env ai-kb-rag:offline
 - [ ] `data/chunks.jsonl` 的版权允许公开。
 - [ ] 预算告警：平台侧设置消费上限，避免公开链接被刷。
 
-## 7. 常见问题
+## 8. 常见问题
 
 **容器启动就退出？** 看 `docker logs`；最常见是 `DEEPSEEK_API_KEY` 没传或 `data/chunks.jsonl` 缺失。
 
