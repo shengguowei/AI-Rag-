@@ -1,0 +1,44 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        HF_ENDPOINT: ${HF_ENDPOINT:-https://hf-mirror.com}
+    image: ai-kb-rag:local
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "8000"
+      DEMO_MODE: ${DEMO_MODE:-0}
+      DEMO_TOKEN: ${DEMO_TOKEN:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # 可选：域名 + 自动 HTTPS。使用：docker compose --profile https up -d
+  caddy:
+    image: caddy:2
+    profiles: ["https"]
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

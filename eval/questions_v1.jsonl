@@ -1,0 +1,53 @@
+{"id": "q01", "q": "pgvector 在百万级数据以内够用吗？", "expect": ["rag/vector-db"], "kind": "single"}
+{"id": "q02", "q": "混合检索里的 RRF 是怎么融合两路结果的？", "expect": ["rag/hybrid-search"], "kind": "single"}
+{"id": "q03", "q": "RAG 的文档切分，chunk 大小和 overlap 一般怎么定？", "expect": ["rag/chunking"], "kind": "single"}
+{"id": "q04", "q": "中文 Embedding 模型选型要看哪些指标？", "expect": ["rag/embedding"], "kind": "single"}
+{"id": "q05", "q": "Rerank 的 TopK 和阈值应该怎么一起调？", "expect": ["rag/rerank-tuning"], "kind": "single"}
+{"id": "q06", "q": "RAG 答错了，应该按什么顺序归因？", "expect": ["rag/rag-failure-modes"], "kind": "single"}
+{"id": "q07", "q": "文档解析为什么被称作 RAG 的第一道生死线？", "expect": ["rag/doc-parsing"], "kind": "single"}
+{"id": "q08", "q": "知识库更新后，怎么只重算变化的部分？", "expect": ["rag/rag-cache"], "kind": "single"}
+{"id": "q09", "q": "多租户 RAG 的权限应该做在哪一层？", "expect": ["rag/rag-permission"], "kind": "single"}
+{"id": "q10", "q": "HNSW 的 M 和 ef 分别控制什么？", "expect": ["rag/index-tuning"], "kind": "single"}
+{"id": "q11", "q": "GraphRAG 适合解决哪类问题，代价是什么？", "expect": ["rag/graph-rag"], "kind": "single"}
+{"id": "q12", "q": "small-to-big 的父文档检索是怎么工作的？", "expect": ["rag/multi-vector"], "kind": "single"}
+{"id": "q13", "q": "Agentic RAG 与传统 RAG 的差别在哪？", "expect": ["rag/agentic-rag"], "kind": "single"}
+{"id": "q14", "q": "Ragas 用哪些指标衡量 RAG 质量？", "expect": ["rag/ragas"], "kind": "single"}
+{"id": "q15", "q": "表格解析为什么在 RAG 里最容易出错？", "expect": ["rag/table-image-parse"], "kind": "single"}
+{"id": "q16", "q": "RAG 流式输出时，引用信息怎么回填？", "expect": ["rag/rag-stream"], "kind": "single"}
+{"id": "q17", "q": "元数据过滤为什么比只靠向量过滤更可靠？", "expect": ["rag/metadata-filter"], "kind": "single"}
+{"id": "q18", "q": "查询改写能解决什么问题？", "expect": ["rag/query-rewrite"], "kind": "single"}
+{"id": "q19", "q": "幻觉分成哪几类？每一类的主导手段是什么？", "expect": ["llm/hallucination-governance"], "kind": "single"}
+{"id": "q20", "q": "知识冲突时，模型默认会怎么处理？", "expect": ["llm/hal-conflict"], "kind": "single"}
+{"id": "q21", "q": "LoRA 的秩 r 和 alpha 应该怎么设？", "expect": ["llm/lora-peft"], "kind": "single"}
+{"id": "q22", "q": "长上下文为什么会出现「中间遗忘」？", "expect": ["llm/long-context"], "kind": "single"}
+{"id": "q23", "q": "什么时候用推理模型是浪费？", "expect": ["llm/reasoning-model"], "kind": "single"}
+{"id": "q24", "q": "vLLM 之类的推理引擎，吞吐为什么比直接 generate 高？", "expect": ["llm/serving-stack"], "kind": "single"}
+{"id": "q25", "q": "约束解码如何保证输出一定是合法 JSON？", "expect": ["llm/structured-decoding"], "kind": "single"}
+{"id": "q26", "q": "OpenAI 兼容协议换平台时，哪些地方一定会踩坑？", "expect": ["platforms/openai-compatible"], "kind": "single"}
+{"id": "q27", "q": "System Prompt 里为什么不能放密钥？", "expect": ["prompt/prompt-leak"], "kind": "single"}
+{"id": "q28", "q": "提示注入应该怎么分层防御？", "expect": ["prompt/prompt-injection"], "kind": "single"}
+{"id": "q29", "q": "MCP 解决的 M×N 问题是什么？", "expect": ["agent/mcp"], "kind": "single"}
+{"id": "q30", "q": "Agent 主循环里，什么时候必须停下来？", "expect": ["agent/agent-loop"], "kind": "single"}
+{"id": "q31", "q": "上下文工程里的「写、选、压、隔」分别指什么？", "expect": ["agent/context-engineering"], "kind": "single"}
+{"id": "q32", "q": "LangGraph 的 Checkpoint 有什么用？", "expect": ["agent/langgraph"], "kind": "single"}
+{"id": "q33", "q": "Docker 镜像和容器的分层关系是什么？", "expect": ["ops/docker-basics"], "kind": "single"}
+{"id": "q34", "q": "联合索引的最左前缀原则约束了什么？", "expect": ["db/db-index-design"], "kind": "single"}
+{"id": "q35", "q": "接口幂等键应该怎么设计？", "expect": ["api/error-idempotency"], "kind": "single"}
+{"id": "q36", "q": "JWT 校验必须检查哪些字段？", "expect": ["api/authn-authz"], "kind": "single"}
+{"id": "q37", "q": "LLM 成本归因应该打哪些标签？", "expect": ["eng/cost-attribution"], "kind": "single"}
+{"id": "q38", "q": "提示缓存为什么要求前缀完全一致？", "expect": ["prompt/prompt-cache"], "kind": "single"}
+{"id": "q39", "q": "向量索引的增量更新一般怎么做？", "expect": ["dataeng/vector-index-build"], "kind": "single"}
+{"id": "q40", "q": "同时接多家模型平台，怎么做配置驱动、降级链和错误归一？", "expect": ["platforms/multi-provider"], "kind": "single"}
+{"id": "q41", "q": "RAG、微调和长上下文应该怎么选？", "expect": ["rag/rag-vs-ft", "rag/rag-vs-longctx"], "kind": "cross"}
+{"id": "q42", "q": "幻觉治理应该监控哪些指标？", "expect": ["llm/hallucination-governance"], "kind": "single"}
+{"id": "q43", "q": "文档切分质量为什么决定 RAG 召回上限？", "expect": ["rag/chunking"], "kind": "single"}
+{"id": "q44", "q": "向量数据库选型：pgvector 和 Milvus 的规模边界在哪？", "expect": ["rag/vector-db", "rag/milvus"], "kind": "cross"}
+{"id": "q45", "q": "Agent 的记忆机制和 RAG 检索机制有什么区别？", "expect": ["agent/memory", "rag/agentic-rag"], "kind": "cross"}
+{"id": "q46", "q": "提示缓存和 RAG 的缓存是一回事吗？", "expect": ["prompt/prompt-cache", "rag/rag-cache"], "kind": "cross"}
+{"id": "q47", "q": "模型网关为什么是 AI 中台的第一块砖？", "expect": ["solution/ai-platform-gateway"], "kind": "single"}
+{"id": "q48", "q": "上下文压缩的触发时机和三种手法是什么？", "expect": ["agent/ctx-compaction"], "kind": "single"}
+{"id": "q49", "q": "2027 年发布的 GPT-6 有多少参数？", "expect": [], "kind": "unanswerable"}
+{"id": "q50", "q": "我们公司 2025 年的报销制度第 12 条写了什么？", "expect": [], "kind": "unanswerable"}
+{"id": "q51", "q": "PyTorch 3.0 的正式发布日期是哪天？", "expect": [], "kind": "unanswerable"}
+{"id": "q52", "q": "这张图片里的表格第三行是什么？", "expect": [], "kind": "unanswerable"}
+{"id": "q53", "q": "明天上海会下雨吗？", "expect": [], "kind": "unanswerable"}

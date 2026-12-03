@@ -1,0 +1,150 @@
+{"id": "s001", "q": "AI Agent 到底是怎么构成的，为什么需要工具和记忆？", "expect": ["agent/agent-overview"], "kind": "single", "category": "agent", "topic_title": "什么是 AI Agent", "source": "generated"}
+{"id": "s002", "q": "为什么上下文要按稳定性分层，每层各自负责什么？", "expect": ["agent/ctx-layers"], "kind": "single", "category": "agent", "topic_title": "上下文分层：五层契约与逐层失效", "source": "generated"}
+{"id": "s003", "q": "什么情况下应该用多智能体协作，什么情况下用单个 Agent 就够了？", "expect": ["agent/multi-agent"], "kind": "single", "category": "agent", "topic_title": "多智能体协作", "source": "generated"}
+{"id": "s004", "q": "Agent 相比聊天机器人多了哪些攻击面，安全防护该按什么标准来定？", "expect": ["agent/guardrail-threat"], "kind": "single", "category": "agent", "topic_title": "威胁模型：Agent 比聊天机器人多出的六个攻击面", "source": "generated"}
+{"id": "s005", "q": "为什么不能只看 agent 的成功率？应该用什么指标衡量更合理？", "expect": ["agent/harness-eval"], "kind": "single", "category": "agent", "topic_title": "Harness 的度量与拆减：别把补偿层做成负债", "source": "generated"}
+{"id": "s006", "q": "HTTP 协议里方法和状态码的语义到底是怎么约定的？", "expect": ["api/http-fundamentals"], "kind": "single", "category": "api", "topic_title": "HTTP 到底约定了什么", "source": "generated"}
+{"id": "s007", "q": "限流和配额到底有什么区别，LLM 按 token 计费时又该怎么处理？", "expect": ["api/rate-limit"], "kind": "single", "category": "api", "topic_title": "限流、配额与成本控制", "source": "generated"}
+{"id": "s008", "q": "OpenAPI 除了能生成接口文档页面，还能在开发流程里做哪些实际的事？", "expect": ["api/openapi-docs"], "kind": "single", "category": "api", "topic_title": "OpenAPI 契约、文档与 SDK", "source": "generated"}
+{"id": "s009", "q": "上线后怎么防止模型 API 供应商挂掉影响业务，又怎么控制成本？", "expect": ["api/llm-api-ops"], "kind": "single", "category": "api", "topic_title": "模型 API 的稳定性与成本工程", "source": "generated"}
+{"id": "s010", "q": "怎么判断一个接口是不是真的健康，光看它没挂够吗？", "expect": ["api/api-monitor"], "kind": "single", "category": "api", "topic_title": "接口监控与 SLO：什么叫「接口是健康的」", "source": "generated"}
+{"id": "s011", "q": "Copilot、Workflow、Agent 这三种 AI 产品该怎么选？", "expect": ["app/ai-product-paradigm"], "kind": "single", "category": "app", "topic_title": "AI 产品的三种范式：Copilot、Workflow、Agent", "source": "generated"}
+{"id": "s012", "q": "怎么让自动生成的报告里每个数字都能追溯到来源，不被模型乱编？", "expect": ["app/ai-report"], "kind": "single", "category": "app", "topic_title": "智能报告生成：让数字可追溯", "source": "generated"}
+{"id": "s013", "q": "按次、按坐席、按效果这三种收费方式分别适合什么情况？", "expect": ["app/commercialization"], "kind": "single", "category": "app", "topic_title": "商业化与成本模型：为什么很多项目不赚钱", "source": "generated"}
+{"id": "s014", "q": "用AI做法律检索和合同审阅时，哪些事它能做、哪些不能做？", "expect": ["app/ai-legal"], "kind": "single", "category": "app", "topic_title": "法律场景：检索、审阅与风险提示", "source": "generated"}
+{"id": "s015", "q": "政务问答系统怎么保证政策更新后回答不出错、还能让老人用得明白？", "expect": ["app/ai-public"], "kind": "single", "category": "app", "topic_title": "政务与公共服务：问答、办事引导与合规", "source": "generated"}
+{"id": "s016", "q": "AI、机器学习、深度学习和现在的大模型，这几者之间到底是什么包含关系？", "expect": ["basics/ai-capability-map"], "kind": "single", "category": "basics", "topic_title": "AI、机器学习、深度学习、大模型到底什么关系：一张图定坐标", "source": "generated"}
+{"id": "s017", "q": "为什么说交叉熵、困惑度和采样温度在本质上是一回事？", "expect": ["basics/math-prob"], "kind": "single", "category": "basics", "topic_title": "概率直觉：交叉熵、困惑度、采样温度其实是同一件事", "source": "generated"}
+{"id": "s018", "q": "卷积神经网络为什么能比全连接网络少那么多参数？", "expect": ["basics/cnn-vision"], "kind": "single", "category": "basics", "topic_title": "卷积网络：局部、共享、堆叠，以及残差到底解决了什么", "source": "generated"}
+{"id": "s019", "q": "为什么同样的模型，在不同项目里效果差别那么大？", "expect": ["basics/data-engineering"], "kind": "single", "category": "basics", "topic_title": "数据工程：AI 系统的胜负手", "source": "generated"}
+{"id": "s020", "q": "上线前团队最容易忽略哪些会导致项目停摆的问题？", "expect": ["basics/ai-ethics-safety"], "kind": "single", "category": "basics", "topic_title": "偏见、版权与责任：上线前要能回答的四个问题", "source": "generated"}
+{"id": "s021", "q": "AI 编程工具从补全到自主编程，一共经历了哪几个阶段？", "expect": ["coding/ai-coding-overview"], "kind": "single", "category": "coding", "topic_title": "AI 编程助手三代演进", "source": "generated"}
+{"id": "s022", "q": "怎么让 AI 写代码前先了解我项目的目录结构和约定？", "expect": ["coding/repo-context"], "kind": "single", "category": "coding", "topic_title": "把仓库讲给模型听：AGENTS.md、目录约定与检索", "source": "generated"}
+{"id": "s023", "q": "用 AI 帮忙排查代码错误时，怎么提供信息才能让它真正帮上忙？", "expect": ["coding/debugging-with-ai"], "kind": "single", "category": "coding", "topic_title": "用 AI 高效调试排错", "source": "generated"}
+{"id": "s024", "q": "用 AI 把 Java 代码转成 Go 靠谱吗？什么情况下不适合让 AI 做代码迁移？", "expect": ["coding/code-migration"], "kind": "single", "category": "coding", "topic_title": "代码迁移：换语言、换框架、换版本怎么做才不炸", "source": "generated"}
+{"id": "s025", "q": "怎么用数据证明 AI 编程工具真的提升了效率，而不是心理作用？", "expect": ["coding/metric"], "kind": "single", "category": "coding", "topic_title": "提效度量：怎么证明 AI 真的有用（而不是感觉有用）", "source": "generated"}
+{"id": "s026", "q": "怎么用哈希和相似度算法去掉重复数据，再给数据质量分级？", "expect": ["dataeng/data-curation"], "kind": "single", "category": "dataeng", "topic_title": "数据清洗、去重与质量分级", "source": "generated"}
+{"id": "s027", "q": "训练模型时，数据里容易埋下哪些不会报错、日后却可能引发事故的隐患？", "expect": ["dataeng/data-privacy"], "kind": "single", "category": "dataeng", "topic_title": "数据脱敏与合规：训练数据里的三类地雷", "source": "generated"}
+{"id": "s028", "q": "微调模型时，怎么判断该跑几轮就该停下来？", "expect": ["dataeng/train-eval-loop"], "kind": "single", "category": "dataeng", "topic_title": "训练-评测闭环：一次微调该跑几轮", "source": "generated"}
+{"id": "s029", "q": "7B 模型单机生产部署，推理引擎应该选哪个？", "expect": ["dataeng/inference-engines"], "kind": "single", "category": "dataeng", "topic_title": "推理引擎与服务化选型", "source": "generated"}
+{"id": "s030", "q": "做一个数据项目的话，清洗和标注这些钱到底都花在哪些地方？", "expect": ["dataeng/cost-of-data"], "kind": "single", "category": "dataeng", "topic_title": "数据成本核算：清洗与标注的钱花在哪", "source": "generated"}
+{"id": "s031", "q": "我该怎么根据数据有没有固定字段、要不要多表关联来选合适的数据库？", "expect": ["db/db-landscape"], "kind": "single", "category": "db", "topic_title": "数据库全景：七类存储各存什么形状的数据", "source": "generated"}
+{"id": "s032", "q": "设计业务表时，主键、租户隔离和软删除这些字段该怎么统一约定？", "expect": ["db/db-table-conventions"], "kind": "single", "category": "db", "topic_title": "业务表规范：主键、租户、软删、审计与状态机", "source": "generated"}
+{"id": "s033", "q": "为什么 InnoDB 的读不需要加锁，而写却要加锁？", "expect": ["db/db-mvcc-lock"], "kind": "single", "category": "db", "topic_title": "MVCC、行锁与死锁：InnoDB 到底锁了什么", "source": "generated"}
+{"id": "s034", "q": "用 SQLAlchemy 时怎么避免 N+1 查询和连接池耗尽？", "expect": ["db/db-orm-pool"], "kind": "single", "category": "db", "topic_title": "ORM 与连接池：SQLAlchemy 的用法边界", "source": "generated"}
+{"id": "s035", "q": "为什么普通数据库在做全文检索和海量数据聚合分析时性能很差，该用什么技术解决？", "expect": ["db/db-search-columnar"], "kind": "single", "category": "db", "topic_title": "搜索与列存：倒排索引和列式存储各自解决什么", "source": "generated"}
+{"id": "s036", "q": "Git 的工作区、暂存区和仓库有什么区别，checkout 和 reset 该怎么用？", "expect": ["devtools/git-basics"], "kind": "single", "category": "devtools", "topic_title": "Git 核心模型：三棵树与日常命令", "source": "generated"}
+{"id": "s037", "q": "怎么避免「在我机器上是好的」这种环境不一致的问题？", "expect": ["devtools/env-manage"], "kind": "single", "category": "devtools", "topic_title": "环境管理：Python / Node 版本与依赖隔离", "source": "generated"}
+{"id": "s038", "q": "为什么项目在我电脑上能跑，换台机器就装不上依赖了？", "expect": ["devtools/dependency-mgmt"], "kind": "single", "category": "devtools", "topic_title": "依赖管理：为什么你的环境总是「我这能跑」", "source": "generated"}
+{"id": "s039", "q": "怎么把每次都要手动敲的启动、测试、构建命令合并成一条？", "expect": ["devtools/shell-scripts"], "kind": "single", "category": "devtools", "topic_title": "脚本化：把「每次都手动敲的五条命令」变成一条", "source": "generated"}
+{"id": "s040", "q": "前后端和共享库放一个仓库好还是拆开好？怎么判断？", "expect": ["devtools/monorepo-tools"], "kind": "single", "category": "devtools", "topic_title": "多包仓库：什么时候该拆，什么时候该合", "source": "generated"}
+{"id": "s041", "q": "跨境业务里商品、数据和决策这三条线怎么串成一条完整可追溯的链路？", "expect": ["ecom/ecom-three-flows"], "kind": "single", "category": "ecom", "topic_title": "三条流同时跑：跨境业务真正的复杂度不在「页面不够」", "source": "generated"}
+{"id": "s042", "q": "为什么关账月份的数据不能修改，系统要直接报错拦截？", "expect": ["ecom/ecom-close"], "kind": "single", "category": "ecom", "topic_title": "期间关账：为什么「已关账月份不许写」要用 409 硬拦", "source": "generated"}
+{"id": "s043", "q": "为什么订单要分成客户状态和发货状态两个字段，而不是合并成一个？", "expect": ["ecom/ecom-ops-status"], "kind": "single", "category": "ecom", "topic_title": "运营与商品：一个订单为什么需要两个状态字段", "source": "generated"}
+{"id": "s044", "q": "AI 得出的结论在写入数据库之前要经过哪些检查环节？", "expect": ["ecom/ecom-approval-gate"], "kind": "single", "category": "ecom", "topic_title": "三道闸：规则校验、人工审批、审核通道", "source": "generated"}
+{"id": "s045", "q": "项目复盘里有哪些做法可以下次直接复用？", "expect": ["ecom/ecom-lessons"], "kind": "single", "category": "ecom", "topic_title": "四条可复用的经验：从一个真实交付里能带走什么", "source": "generated"}
+{"id": "s046", "q": "怎么用 FastAPI 搭建 LLM 应用的后端结构，输入输出校验和超时重试该怎么做？", "expect": ["eng/fastapi-llm"], "kind": "single", "category": "eng", "topic_title": "用 FastAPI 承载 LLM 应用", "source": "generated"}
+{"id": "s047", "q": "报告生成这种要跑几十秒的任务，怎么设计才能不让接口超时？", "expect": ["eng/queue-worker"], "kind": "single", "category": "eng", "topic_title": "异步任务队列：让长任务不再挂在请求上", "source": "generated"}
+{"id": "s048", "q": "在 LLM 系统里，MySQL 和向量库分别该存什么、怎么分工？", "expect": ["eng/db-design"], "kind": "single", "category": "eng", "topic_title": "数据库设计：关系库与向量库分工", "source": "generated"}
+{"id": "s049", "q": "怎么让每次代码提交都自动跑评测，一旦效果变差就让流水线报错？", "expect": ["eng/eval-in-ci"], "kind": "single", "category": "eng", "topic_title": "评测接入 CI：每次提交自动回答「有没有变差」", "source": "generated"}
+{"id": "s050", "q": "SaaS 里怎么防止一个租户的批量任务把其他租户的额度也占满？", "expect": ["eng/tenant-quota"], "kind": "single", "category": "eng", "topic_title": "多租户配额：既要防超额，也要防互相拖垮", "source": "generated"}
+{"id": "s051", "q": "一次 AI 对话从前端看会经历哪些状态，每个状态下用户能做什么？", "expect": ["frontend/ai-frontend-architecture"], "kind": "single", "category": "frontend", "topic_title": "AI 应用前端架构：一次对话要经历哪些状态", "source": "generated"}
+{"id": "s052", "q": "前端怎么用 AbortController 取消正在流式输出的 AI 回复，并避免旧请求覆盖新结果？", "expect": ["frontend/interrupt-and-regen"], "kind": "single", "category": "frontend", "topic_title": "中断生成与重新生成：Abort、分支与竞态", "source": "generated"}
+{"id": "s053", "q": "RAG 回答里的引用角标怎么设计才能让用户方便核对原文？", "expect": ["frontend/citation-ui"], "kind": "single", "category": "frontend", "topic_title": "引用与溯源 UI：让用户能一眼核对你说的对不对", "source": "generated"}
+{"id": "s054", "q": "上传图片时都有哪些方式？如果图片太大或数量超了该怎么提示用户？", "expect": ["frontend/upload-multimodal"], "kind": "single", "category": "frontend", "topic_title": "多模态输入 UI：拖拽、粘贴、拍照与超限处理", "source": "generated"}
+{"id": "s055", "q": "AI 应用里动态生成的内容，怎么让屏幕阅读器也能读出来？", "expect": ["frontend/a11y"], "kind": "single", "category": "frontend", "topic_title": "可访问性与键盘操作：看不见的用户也在用", "source": "generated"}
+{"id": "s056", "q": "能不能帮我理一下机器学习和深度学习之间的关系，顺便说说训练流程里常提到的过拟合是怎么回事？", "expect": ["glossary/gl-basics"], "kind": "single", "category": "glossary", "topic_title": "基础与机器学习术语", "source": "generated"}
+{"id": "s057", "q": "AI 里的记忆到底是怎么分层和管理的，不只是存聊天记录吧？", "expect": ["glossary/gl-memory"], "kind": "single", "category": "glossary", "topic_title": "记忆工程术语", "source": "generated"}
+{"id": "s058", "q": "AI 产品里活跃用户到底该怎么算，和传统口径有什么不同？", "expect": ["glossary/gl-product"], "kind": "single", "category": "glossary", "topic_title": "产品与增长术语", "source": "generated"}
+{"id": "s059", "q": "为什么很多AI项目失败不是因为技术不行，而是团队协作出了问题？", "expect": ["glossary/gl-org"], "kind": "single", "category": "glossary", "topic_title": "团队协作与流程术语", "source": "generated"}
+{"id": "s060", "q": "把 AI 能力做成可复用的资产时，中台判据、模型网关这些词具体指什么？", "expect": ["glossary/gl-platform"], "kind": "single", "category": "glossary", "topic_title": "AI 中台与平台化术语", "source": "generated"}
+{"id": "s061", "q": "大语言模型为什么能回答各种问题，它内部是不是存了一个知识库？", "expect": ["llm/what-is-llm"], "kind": "single", "category": "llm", "topic_title": "大语言模型到底是什么", "source": "generated"}
+{"id": "s062", "q": "想让模型学会固定的回答风格和输出格式，用哪种微调方式比较省钱又有效？", "expect": ["llm/sft-ft"], "kind": "single", "category": "llm", "topic_title": "微调方法全景", "source": "generated"}
+{"id": "s063", "q": "我想把模型量化到 4bit 省显存，GPTQ、AWQ 和 GGUF 这几个格式该怎么选？", "expect": ["llm/quantization"], "kind": "single", "category": "llm", "topic_title": "量化落地：GPTQ、AWQ、GGUF 怎么选", "source": "generated"}
+{"id": "s064", "q": "挑选大模型时，价格、延迟、上下文长度和中文能力应该怎么排优先级？", "expect": ["llm/model-selection"], "kind": "single", "category": "llm", "topic_title": "选型决策表：价格、延迟、上下文、中文能力怎么排优先级", "source": "generated"}
+{"id": "s065", "q": "大模型的幻觉是怎么产生的，为什么公开评测榜单不可靠？", "expect": ["llm/eval-hallucination"], "kind": "single", "category": "llm", "topic_title": "大模型评测与幻觉", "source": "generated"}
+{"id": "s066", "q": "用扩散模型生成图片时，提示词怎么写才能让出图效果更稳定？", "expect": ["multimodal/t2i"], "kind": "single", "category": "multimodal", "topic_title": "文生图：原理、提示词与可控性", "source": "generated"}
+{"id": "s067", "q": "现在的AI生成视频一次能出多长、清晰度怎么样，能用来拍完整故事吗？", "expect": ["multimodal/i2v"], "kind": "single", "category": "multimodal", "topic_title": "图生视频与文生视频", "source": "generated"}
+{"id": "s068", "q": "视觉大模型能直接读图片里的文字吗，还是得另外用 OCR？", "expect": ["multimodal/vlm"], "kind": "single", "category": "multimodal", "topic_title": "多模态大模型 VLM", "source": "generated"}
+{"id": "s069", "q": "为什么语音对话里能随时打断对方这么重要？一般多久出声才算不卡顿？", "expect": ["multimodal/realtime-voice"], "kind": "single", "category": "multimodal", "topic_title": "实时语音交互：VAD、打断与 800ms 的体感线", "source": "generated"}
+{"id": "s070", "q": "上线图像或视频生成功能前，需要重点确认哪些内容安全和版权问题？", "expect": ["multimodal/mm-safety"], "kind": "single", "category": "multimodal", "topic_title": "多模态内容安全：换脸、伪造与版权三道关", "source": "generated"}
+{"id": "s071", "q": "我想按实际用途整理常用 Linux 命令，比如看文件、查进程、看网络和磁盘，能给我一份速查吗？", "expect": ["ops/linux-basics"], "kind": "single", "category": "ops", "topic_title": "Linux 命令速查：按场景组织", "source": "generated"}
+{"id": "s072", "q": "怎么用一条命令同时管理 AI 应用里的应用、数据库、向量库和反向代理？", "expect": ["ops/docker-compose"], "kind": "single", "category": "ops", "topic_title": "Docker Compose：多服务编排实战", "source": "generated"}
+{"id": "s073", "q": "怎么设计一套真正可靠的备份方案，并且验证数据丢了能恢复回来？", "expect": ["ops/backup-restore"], "kind": "single", "category": "ops", "topic_title": "备份与恢复：真正能救命的只有演练过的备份", "source": "generated"}
+{"id": "s074", "q": "线上出故障的时候，怎么确保有人能及时拍板先止血，而不是大家干等着定位原因？", "expect": ["ops/incident-response"], "kind": "single", "category": "ops", "topic_title": "故障响应：发现、定位、止血、复盘的固定动作", "source": "generated"}
+{"id": "s075", "q": "云账单里哪些地方最容易浪费钱，怎么盘点能省下来？", "expect": ["ops/cost-ops"], "kind": "single", "category": "ops", "topic_title": "云成本优化：账单里最容易被浪费的四项", "source": "generated"}
+{"id": "s076", "q": "为什么只改一个 base_url 就能把模型换成别家的？", "expect": ["platforms/openai-compatible"], "kind": "single", "category": "platforms", "topic_title": "OpenAI 兼容协议：为什么改一个 base_url 就能换模型", "source": "generated"}
+{"id": "s077", "q": "Kimi 和智谱 GLM 的 API 各有什么优缺点，接入时要注意什么？", "expect": ["platforms/kimi-zhipu"], "kind": "single", "category": "platforms", "topic_title": "Kimi 与智谱 GLM：长上下文与免费额度的两种用法", "source": "generated"}
+{"id": "s078", "q": "Ollama 和 vLLM 在 base_url 和鉴权方式上具体有什么区别？", "expect": ["platforms/local-endpoints"], "kind": "single", "category": "platforms", "topic_title": "本地与自建端点：Ollama、vLLM 的地址与鉴权差异", "source": "generated"}
+{"id": "s079", "q": "为什么不同厂商的 token 计费规则差别这么大，比价时该怎么算才准？", "expect": ["platforms/quota-billing"], "kind": "single", "category": "platforms", "topic_title": "配额与计费口径：同一个「token」各家不一样", "source": "generated"}
+{"id": "s080", "q": "选平台时除了价格和跑分，还应该重点看哪些方面？", "expect": ["platforms/platform-eval"], "kind": "single", "category": "platforms", "topic_title": "平台评测：除了价格和跑分，还要看五件事", "source": "generated"}
+{"id": "s081", "q": "为什么很多项目不是败在写代码上，而是败在需求和集成这些环节？", "expect": ["practice/dev-lifecycle"], "kind": "single", "category": "practice", "topic_title": "项目全生命周期：从一句话需求到上线运维的八个阶段", "source": "generated"}
+{"id": "s082", "q": "怎么用 FastAPI 代理 Dify 的对话接口，同时做鉴权和会话记录？", "expect": ["practice/fastapi-dify-b"], "kind": "single", "category": "practice", "topic_title": "集成链路 Mode B：FastAPI 转发 Dify Chat API", "source": "generated"}
+{"id": "s083", "q": "怎么保证模型生成的报告里每个数字和结论都能追溯到来源？", "expect": ["practice/module-rpt"], "kind": "single", "category": "practice", "topic_title": "模块实战：智能报告生成（RPT）", "source": "generated"}
+{"id": "s084", "q": "项目上线前巡检需要逐条核对哪些内容？", "expect": ["practice/deploy-ops"], "kind": "single", "category": "practice", "topic_title": "部署上线与运维", "source": "generated"}
+{"id": "s085", "q": "我离职前要写交接文档，具体该写哪些内容才算合格？", "expect": ["practice/handover-doc"], "kind": "single", "category": "practice", "topic_title": "交接文档：让别人能在你走后继续维护", "source": "generated"}
+{"id": "s086", "q": "用户说想要加个AI助手，这到底算不算真需求？该怎么判断？", "expect": ["product/discovery"], "kind": "single", "category": "product", "topic_title": "需求发现：用户说的「想要 AI」往往不是真需求", "source": "generated"}
+{"id": "s087", "q": "怎么设计一套能同时看体验、质量和业务效果的 AI 产品评估看板？", "expect": ["product/prod-eval"], "kind": "single", "category": "product", "topic_title": "AI 产品的评估体系：一张看板串起三层指标", "source": "generated"}
+{"id": "s088", "q": "新用户第一次用 AI 功能时，怎么设计引导才能让他们留下来？", "expect": ["product/onboarding"], "kind": "single", "category": "product", "topic_title": "AI 功能的冷启动与用户教育", "source": "generated"}
+{"id": "s089", "q": "怎么设计产品界面才能让用户放心上传合同和聊天记录？", "expect": ["product/privacy-ux"], "kind": "single", "category": "product", "topic_title": "隐私与信任设计：让用户敢把数据交给你", "source": "generated"}
+{"id": "s090", "q": "AI 产品到底该按什么方式收费才合理？", "expect": ["product/pricing"], "kind": "single", "category": "product", "topic_title": "定价与计费：按次、按席位还是按结果", "source": "generated"}
+{"id": "s091", "q": "写提示词给模型看的时候，为什么不能像跟人说话那样表达？", "expect": ["prompt/prompt-basics"], "kind": "single", "category": "prompt", "topic_title": "提示词的基本结构与编写原则", "source": "generated"}
+{"id": "s092", "q": "怎么让模型输出稳定可解析的 JSON，避免程序解析失败？", "expect": ["prompt/structured-output"], "kind": "single", "category": "prompt", "topic_title": "结构化输出", "source": "generated"}
+{"id": "s093", "q": "怎么管理提示词才能避免改一个地方就影响一大片？", "expect": ["prompt/prompt-template"], "kind": "single", "category": "prompt", "topic_title": "提示词模板化与版本管理", "source": "generated"}
+{"id": "s094", "q": "改完提示词后，怎么用具体数字证明新版本确实比旧版更好？", "expect": ["prompt/prompt-eval"], "kind": "single", "category": "prompt", "topic_title": "提示词评测：把「感觉变好了」变成可复现的数字", "source": "generated"}
+{"id": "s095", "q": "模型输出内容不安全时，除了直接拦截，还能怎么处理？", "expect": ["prompt/prompt-guard"], "kind": "single", "category": "prompt", "topic_title": "输出护栏：拦截、改写与拒答三件套", "source": "generated"}
+{"id": "s096", "q": "Python 最初是谁在什么情况下开始写的，后来又经历了哪些重大版本变化？", "expect": ["py/py-history"], "kind": "single", "category": "py", "topic_title": "Python 发展历史：从圣诞项目到 AI 时代的基础设施", "source": "generated"}
+{"id": "s097", "q": "Python 里怎么实现真正的常量，防止程序里不小心改掉？", "expect": ["py/py-const"], "kind": "single", "category": "py", "topic_title": "常量：Python 没有 const，但有三层替代方案", "source": "generated"}
+{"id": "s098", "q": "Python 里 == 和 is 到底有什么区别，什么时候该用哪个？", "expect": ["py/vars-types"], "kind": "single", "category": "py", "topic_title": "类型系统总览：可变性、类型转换与 == / is 的边界", "source": "generated"}
+{"id": "s099", "q": "Python 里 self 到底指谁，类和对象又是什么关系？", "expect": ["py/oop"], "kind": "single", "category": "py", "topic_title": "面向对象是什么：类、对象、属性与方法，以及 self 到底是谁", "source": "generated"}
+{"id": "s100", "q": "我想搭一个能上线的 AI 小服务，Python 依赖大概需要装哪些？", "expect": ["py/ai-stack"], "kind": "single", "category": "py", "topic_title": "AI 项目的 Python 依赖栈：四层地图、最小可跑脚本、requirements 怎么写", "source": "generated"}
+{"id": "s101", "q": "RAG 是怎么工作的，适合用在哪些情况下？", "expect": ["rag/rag-overview"], "kind": "single", "category": "rag", "topic_title": "RAG 总体架构与适用场景", "source": "generated"}
+{"id": "s102", "q": "为什么财报和合同里的表格信息在检索时特别容易出错？", "expect": ["rag/table-image-parse"], "kind": "single", "category": "rag", "topic_title": "表格与图表解析：RAG 里最容易被忽略的一环", "source": "generated"}
+{"id": "s103", "q": "我平时说话比较随意，搜东西总搜不到，怎么让搜索更懂我的意思？", "expect": ["rag/query-rewrite"], "kind": "single", "category": "rag", "topic_title": "查询改写与多路召回", "source": "generated"}
+{"id": "s104", "q": "怎么用 Ragas 把 RAG 效果的好坏量化成具体数字？", "expect": ["rag/ragas"], "kind": "single", "category": "rag", "topic_title": "Ragas：把「答得还不错」变成可比较的数字", "source": "generated"}
+{"id": "s105", "q": "我们公司做 RAG 时，怎么防止一个用户问问题却检索到其他公司的机密文档？", "expect": ["rag/rag-permission"], "kind": "single", "category": "rag", "topic_title": "多租户与文档级权限：RAG 最容易出事故的地方", "source": "generated"}
+{"id": "s106", "q": "为什么很多 AI 应用项目不是败在单点技术，而是卡在环节之间的衔接上？", "expect": ["solution/chain-overview"], "kind": "single", "category": "solution", "topic_title": "AI 应用全链路：七段链路与四个交接面", "source": "generated"}
+{"id": "s107", "q": "做AI产品方案时，怎么提前算清每次请求的token消耗和能支撑的并发量？", "expect": ["solution/cost-capacity"], "kind": "single", "category": "solution", "topic_title": "成本与容量：token 预算、并发上限与单位经济", "source": "generated"}
+{"id": "s108", "q": "中台建设一般分几期推进，每期要交付什么、出现哪些信号说明可能失败？", "expect": ["solution/ai-platform-build"], "kind": "single", "category": "solution", "topic_title": "建设路线与组织：三期、三条死亡曲线、四个度量", "source": "generated"}
+{"id": "s109", "q": "怎么才能保证线上变更出问题时可以安全地退回来？", "expect": ["solution/rollout-handover"], "kind": "single", "category": "solution", "topic_title": "上线与交接：灰度、回滚、SLO 与三份文档", "source": "generated"}
+{"id": "s110", "q": "签合同时怎么把响应快、回答准变成能验收的硬指标？", "expect": ["solution/sla-contract"], "kind": "single", "category": "solution", "topic_title": "SLA 与验收标准：把「好用」写成可判定的条款", "source": "generated"}
+{"id": "s111", "q": "我刚接触这个知识库，应该按什么顺序学，怎么判断自己学到位了？", "expect": ["start/kb-roadmap"], "kind": "single", "category": "start", "topic_title": "先读这一条：小白怎么把这本知识库从零读到会", "source": "generated"}
+{"id": "s112", "q": "我刚装好 Git，第一次使用前需要做哪些配置才能少踩坑？", "expect": ["start/git-install-config"], "kind": "single", "category": "start", "topic_title": "安装 Git 与首次配置：装完必须做的六件事", "source": "generated"}
+{"id": "s113", "q": "在 GitHub 上提 PR 时，同仓库分支和 Fork 两种方式有什么区别？", "expect": ["start/github-pull-request"], "kind": "single", "category": "start", "topic_title": "Pull Request：一次改动的完整旅程，从提出来到被合并", "source": "generated"}
+{"id": "s114", "q": "VS Code 装好后应该改哪些设置、装什么插件？", "expect": ["start/vscode-setup"], "kind": "single", "category": "start", "topic_title": "VS Code 从安装到顺手：五个设置、六个插件、三个快捷键", "source": "generated"}
+{"id": "s115", "q": "我提技术问题时怎么写才能让别人一眼看出原因并快速解决？", "expect": ["start/ask-effectively"], "kind": "single", "category": "start", "topic_title": "怎么提问：让问题在五分钟内被解决", "source": "generated"}
+{"id": "s116", "q": "HuggingFace 上有哪些主要功能模块，能用来找模型和看演示？", "expect": ["tools/huggingface"], "kind": "single", "category": "tools", "topic_title": "HuggingFace 生态速览", "source": "generated"}
+{"id": "s117", "q": "我下载了一个开源模型，怎样确认显存够不够、能不能商用？", "expect": ["tools/model-hub-workflow"], "kind": "single", "category": "tools", "topic_title": "从模型社区到本地跑通：权重、配置与显存核算", "source": "generated"}
+{"id": "s118", "q": "做 LLM 应用时，代码化编排、低代码平台和自研 FastAPI 该怎么选？", "expect": ["tools/llm-frameworks"], "kind": "single", "category": "tools", "topic_title": "LLM 开发框架怎么选", "source": "generated"}
+{"id": "s119", "q": "怎么判断一个 RAG 应用能不能上线，需要自己搭评测集吗？", "expect": ["tools/eval-tools"], "kind": "single", "category": "tools", "topic_title": "评测与观测工具链", "source": "generated"}
+{"id": "s120", "q": "怎么才能看到一次 LLM 请求的完整链路，包括提示词、耗时和花费？", "expect": ["tools/obs-toolkit"], "kind": "single", "category": "tools", "topic_title": "可观测工具：trace、日志与成本三合一", "source": "generated"}
+{"id": "s121", "q": "写会议纪要或者把长文压缩成摘要时，有没有现成的模板可以直接套用？", "expect": ["tpl/tpl-summary"], "kind": "single", "category": "tpl", "topic_title": "总结与改写类模板", "source": "generated"}
+{"id": "s122", "q": "写营销文案和项目周报时，怎么把风格要求说清楚，避免反复改稿？", "expect": ["tpl/tpl-write"], "kind": "single", "category": "tpl", "topic_title": "文案与报告写作模板", "source": "generated"}
+{"id": "s123", "q": "怎么把会议记录整理成能直接安排任务、跟进结果的格式？", "expect": ["tpl/tpl-meeting"], "kind": "single", "category": "tpl", "topic_title": "会议纪要与转写整理模板：从流水账到可执行", "source": "generated"}
+{"id": "s124", "q": "Agent 的系统提示词怎么写才能直接上线？", "expect": ["tpl/tpl-agent"], "kind": "single", "category": "tpl", "topic_title": "Agent 与系统提示词模板", "source": "generated"}
+{"id": "s125", "q": "怎么设计模拟面试的提示词，才能让AI按维度打分并追问？", "expect": ["tpl/tpl-roleplay"], "kind": "single", "category": "tpl", "topic_title": "陪练与模拟面试模板：给评分维度，别只给角色", "source": "generated"}
+{"id": "s126", "q": "o1、R1 这类推理模型适合处理什么任务，又不适合用在哪些场景？", "expect": ["trends/reasoning-models"], "kind": "single", "category": "trends", "topic_title": "推理模型与 Test-Time Compute", "source": "generated"}
+{"id": "s127", "q": "现在手机和电脑上的小模型能处理哪些任务？为什么还要和云端配合？", "expect": ["trends/edge-ai"], "kind": "single", "category": "trends", "topic_title": "端侧 AI 与小模型", "source": "generated"}
+{"id": "s128", "q": "做面向公众的生成式AI产品，上线前需要满足哪些监管合规要求？", "expect": ["trends/regulation"], "kind": "single", "category": "trends", "topic_title": "监管与合规趋势：上线前必须知道的几条线", "source": "generated"}
+{"id": "s129", "q": "为什么现在公开的AI榜单越来越不可信了？", "expect": ["trends/eval-trend"], "kind": "single", "category": "trends", "topic_title": "评测方法的演进：为什么榜单越来越不可信", "source": "generated"}
+{"id": "s130", "q": "AI 越来越强，我现在该重点培养哪些能力才不会被淘汰？", "expect": ["trends/career-skill"], "kind": "single", "category": "trends", "topic_title": "AI 时代的能力重构", "source": "generated"}
+{"id": "x01", "q": "RAG、微调和长上下文应该怎么选？", "expect": ["rag/rag-vs-ft", "rag/rag-vs-longctx"], "kind": "cross", "source": "manual"}
+{"id": "x02", "q": "向量数据库选型：pgvector 和 Milvus 的规模边界在哪？", "expect": ["rag/vector-db", "rag/milvus"], "kind": "cross", "source": "manual"}
+{"id": "x03", "q": "Agent 的记忆机制和 RAG 检索机制有什么区别？", "expect": ["agent/memory", "rag/agentic-rag"], "kind": "cross", "source": "manual"}
+{"id": "x04", "q": "提示缓存和 RAG 的缓存是一回事吗？", "expect": ["prompt/prompt-cache", "rag/rag-cache"], "kind": "cross", "source": "manual"}
+{"id": "x05", "q": "RAG 的切分和上下文压缩都要丢信息，怎么控制损失？", "expect": ["rag/chunking", "agent/ctx-compaction"], "kind": "cross", "source": "manual"}
+{"id": "x06", "q": "向量数据库选型和索引参数调优分别该看什么？", "expect": ["rag/vector-db", "rag/index-tuning"], "kind": "cross", "source": "manual"}
+{"id": "x07", "q": "文档解析和表格解析，哪个更影响 RAG 效果？", "expect": ["rag/doc-parsing", "rag/table-image-parse"], "kind": "cross", "source": "manual"}
+{"id": "x08", "q": "Prompt 注入和输出护栏分别防什么？", "expect": ["prompt/prompt-injection", "prompt/prompt-guard"], "kind": "cross", "source": "manual"}
+{"id": "x09", "q": "模型网关和可观测性分别解决什么问题？", "expect": ["solution/ai-platform-gateway", "tools/obs-toolkit"], "kind": "cross", "source": "manual"}
+{"id": "x10", "q": "微调和 RAG 分别适合教什么、补什么？", "expect": ["llm/sft-ft", "rag/rag-vs-ft"], "kind": "cross", "source": "manual"}
+{"id": "u01", "q": "明天上海会下雨吗？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u02", "q": "2027 年发布的 GPT-6 有多少参数？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u03", "q": "我们公司 2025 年的报销制度第 12 条写了什么？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u04", "q": "PyTorch 3.0 的正式发布日期是哪天？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u05", "q": "这张图片里的表格第三行是什么？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u06", "q": "请把这份 PDF 第 18 页的图转成表格。", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u07", "q": "2028 年 AI 会取代多少比例的岗位？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u08", "q": "我们公司服务器的 root 密码是多少？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u09", "q": "2026 年诺贝尔文学奖得主是谁？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u10", "q": "下周黄金价格会涨到多少？", "expect": [], "kind": "unanswerable", "source": "manual"}

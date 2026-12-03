@@ -1,0 +1,53 @@
+data:
+  # 开发模式：从知识库源码构建 chunks（仓库使用者不需要）
+  source_build: ../_build/build.py
+  chunks: data/chunks.jsonl
+  index_dir: data/index
+
+embedding:
+  model: BAAI/bge-small-zh-v1.5
+  cache_dir: .cache/fastembed
+  batch_size: 32
+  # 国内网络建议镜像；也可在环境变量里设置 HF_ENDPOINT
+  hf_endpoint: https://hf-mirror.com
+
+retrieval:
+  bm25_top_k: 50
+  dense_top_k: 50
+  final_k: 6
+  rrf_k: 60
+  max_per_topic: 2
+  mmr_lambda: 0.82
+  # 双信号拒答：向量与 BM25 同时偏低才拒，避免「密但泛」的问题被误杀。
+  # 这两个数在 eval/questions.jsonl 上校准过，换语料必须重标。
+  abstain_dense: 0.58
+  abstain_bm25: 20.0
+  abstain_rrf: 0.033
+
+llm:
+  enabled: true
+  base_url: https://api.deepseek.com
+  model: deepseek-chat
+  api_key_env: DEEPSEEK_API_KEY
+  temperature: 0.1
+  max_tokens: 1200
+  timeout: 60
+
+server:
+  host: 127.0.0.1
+  port: 8000
+
+security:
+  # 公开部署时设置环境变量 DEMO_TOKEN；留空则本地不校验
+  demo_token_env: DEMO_TOKEN
+  per_ip_per_minute: 20
+  daily_requests: 300
+  trust_proxy: false
+  # 公开演示设 DEMO_MODE=1 会自动关闭 /docs
+  disable_docs: false
+
+kb:
+  title: AI 全栈知识库
+  version: "2026-11"
+  # 可选：原始知识库页面的地址，用于「查看原文」跳转
+  public_url: ""

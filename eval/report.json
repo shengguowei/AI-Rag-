@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-12-03T15:59:16+08:00",
+  "kb_version": "2026-11",
+  "retrieval": {
+    "k": 5,
+    "abstain": {
+      "dense": 0.58,
+      "bm25": 20.0,
+      "rrf": 0.033
+    },
+    "mode": "hybrid"
+  },
+  "metrics": {
+    "questions": 150,
+    "answerable": 140,
+    "unanswerable": 10,
+    "hit_at_5": 0.971,
+    "recall_at_5": 0.957,
+    "mrr_at_10": 0.879,
+    "false_refusal_rate": 0.014,
+    "refusal_accuracy": 0.7,
+    "latency_ms_p50": 30.5,
+    "latency_ms_p95": 48.8,
+    "answer": {
+      "questions": 150,
+      "llm_answered": 139,
+      "fallback_extractive": 1,
+      "abstained": 10,
+      "errors": 0,
+      "citation_pass_rate": 1.0,
+      "number_consistency": 0.959,
+      "claim_support_rate": 0.995,
+      "claims": 996,
+      "supported_claims": 991,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "latency_ms_p50": 2697.5,
+      "latency_ms_p95": 4892.0,
+      "tokens": {
+        "prompt_tokens": 297232,
+        "completion_tokens": 78231,
+        "total_tokens": 375463,
+        "cache_hit_tokens": 249703
+      },
+      "cost_cny_estimate": 0.8458,
+      "judge": {
+        "pass": 125,
+        "partial": 14,
+        "fail": 0,
+        "error": 0,
+        "skipped": 11,
+        "pass_rate": 0.899,
+        "note": "同模型自评，仅作筛查；不作为唯一质量结论"
+      }
+    }
+  },
+  "percent": {
+    "hit_at_5": 97.1,
+    "recall_at_5": 95.7,
+    "false_refusal_rate": 1.4,
+    "refusal_accuracy": 70.0
+  },
+  "by_kind": {
+    "cross": {
+      "n": 10,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.8
+    },
+    "single": {
+      "n": 130,
+      "hit_at_5": 0.969,
+      "recall_at_5": 0.969
+    }
+  },
+  "failures": [
+    {
+      "id": "s019",
+      "q": "为什么同样的模型，在不同项目里效果差别那么大？",
+      "expect": [
+        "basics/data-engineering"
+      ],
+      "top5": [
+        "basics/ai-capability-map",
+        "basics/ai-vs-software",
+        "basics/normalization-init",
+        "basics/ai-vs-software",
+        "basics/ml-workflow"
+      ]
+    },
+    {
+      "id": "s044",
+      "q": "AI 得出的结论在写入数据库之前要经过哪些检查环节？",
+      "expect": [
+        "ecom/ecom-approval-gate"
+      ],
+      "top5": [
+        "ecom/ecom-agent-position",
+        "ecom/ecom-hitl",
+        "ecom/ecom-grounding",
+        "ecom/ecom-hitl",
+        "ecom/ecom-agent-position"
+      ]
+    },
+    {
+      "id": "s055",
+      "q": "AI 应用里动态生成的内容，怎么让屏幕阅读器也能读出来？",
+      "expect": [
+        "frontend/a11y"
+      ],
+      "top5": [
+        "frontend/ai-ux-patterns",
+        "frontend/interrupt-and-regen",
+        "frontend/error-states",
+        "frontend/ai-frontend-architecture",
+        "frontend/ai-ux-patterns"
+      ]
+    },
+    {
+      "id": "s103",
+      "q": "我平时说话比较随意，搜东西总搜不到，怎么让搜索更懂我的意思？",
+      "expect": [
+        "rag/query-rewrite"
+      ],
+      "top5": [
+        "rag/ragas",
+        "rag/milvus",
+        "rag/ragas",
+        "rag/milvus",
+        "rag/agentic-rag"
+      ]
+    }
+  ],
+  "answers": {
+    "metrics": {
+      "questions": 150,
+      "llm_answered": 139,
+      "fallback_extractive": 1,
+      "abstained": 10,
+      "errors": 0,
+      "citation_pass_rate": 1.0,
+      "number_consistency": 0.959,
+      "claim_support_rate": 0.995,
+      "claims": 996,
+      "supported_claims": 991,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "latency_ms_p50": 2697.5,
+      "latency_ms_p95": 4892.0,
+      "tokens": {
+        "prompt_tokens": 297232,
+        "completion_tokens": 78231,
+        "total_tokens": 375463,
+        "cache_hit_tokens": 249703
+      },
+      "cost_cny_estimate": 0.8458,
+      "judge": {
+        "pass": 125,
+        "partial": 14,
+        "fail": 0,
+        "error": 0,
+        "skipped": 11,
+        "pass_rate": 0.899,
+        "note": "同模型自评，仅作筛查；不作为唯一质量结论"
+      }
+    },
+    "failures": [
+      {
+        "id": "s079",
+        "q": "为什么不同厂商的 token 计费规则差别这么大，比价时该怎么算才准？",
+        "mode": "extractive",
+        "errors": [
+          "摘录 [1] 与原文不匹配（疑似改写）"
+        ]
+      }
+    ],
+    "judge_failures": [
+      {
+        "id": "s019",
+        "q": "为什么同样的模型，在不同项目里效果差别那么大？",
+        "verdict": "partial",
+        "unsupported": [
+          "答案将「Embedding 环节的训练数据」列为同样模型在不同项目里效果差别大的原因，但资料[1]讲的是Embedding模型微调的训练数据构造法，并未说明它会导致同一模型在不同项目中效果差异",
+          "答案将「多供应商带来的差异」列为原因，但资料[3]讲的是多供应商的代价（能力差异探测、输出格式不一致等），并未说明这会导致同一模型在不同项目中效果差别大"
+        ],
+        "reason": "答案中关于预训练数据决定模型能力、同一模型不同版本/语言配比表现差异、逐token生成与CoT机制的内容均有资料[5][4]支持，且回答了问题的一部分；但把Embedding训练数据构造和多供应商代价扩展为「同样模型在不同项目效果差别大」的原因，属于无依据的因果扩展，故为partial。"
+      },
+      {
+        "id": "s020",
+        "q": "上线前团队最容易忽略哪些会导致项目停摆的问题？",
+        "verdict": "partial",
+        "unsupported": [
+          "复盘时忽略「人」这一维会导致项目停摆"
+        ],
+        "reason": "版本不一致、运维细节、风险清单遗漏等关键事实均有资料支持，但资料[3]仅说明复盘忽略「人」这一维会导致下一轮排期卡住，并未说明会导致项目停摆，答案将其归入「导致项目停摆的问题」属于无依据扩展。"
+      },
+      {
+        "id": "s033",
+        "q": "为什么 InnoDB 的读不需要加锁，而写却要加锁？",
+        "verdict": "partial",
+        "unsupported": [],
+        "reason": "答案正确指出资料未直接解释读不加锁的原理，并准确引用了快照读/当前读、RC/RR/SERIALIZABLE 的加锁差异以及更新条件需索引等资料内容。但问题问的是「读为什么不需要加锁、写为什么要加锁」，答案只描述了读写加锁行为差异，未正面回答写为何要加锁，也未解释读不加锁的机制，属于遗漏关键点，因此为 partial。"
+      },
+      {
+        "id": "s035",
+        "q": "为什么普通数据库在做全文检索和海量数据聚合分析时性能很差，该用什么技术解决？",
+        "verdict": "partial",
+        "unsupported": [
+          "资料没有直接解释普通数据库做全文检索性能差的原因，答案虽承认这一点，但问题要求解释原因，答案未给出资料支持的原因",
+          "资料未解释普通数据库做海量数据聚合分析性能差的原因，仅提到聚合看列式存储"
+        ],
+        "reason": "答案中关于 PG 全文检索、Elasticsearch、百万级以内用联合索引、经验阈值、列式存储用于聚合、慢查询与索引/扫描行数关系、先确认优化手段等事实均有资料支持。但问题核心之一是解释「为什么性能很差」，资料并未直接给出全文检索和聚合分析性能差的原因，答案对此未提供有依据的解释，属于遗漏关键点，因此判定为 partial。"
+      },
+      {
+        "id": "s036",
+        "q": "Git 的工作区、暂存区和仓库有什么区别，checkout 和 reset 该怎么用？",
+        "verdict": "partial",
+        "unsupported": [],
+        "reason": "答案对工作区、暂存区、仓库的区别以及 reset 的用法均有资料支持，且正确指出资料未涉及 checkout、拒绝展开。但问题同时询问 checkout 和 reset 该怎么用，答案只完整回答了 reset，对 checkout 明确表示无法回答，遗漏了问题的一半关键点，因此属于部分回答。"
+      },
+      {
+        "id": "s038",
+        "q": "为什么项目在我电脑上能跑，换台机器就装不上依赖了？",
+        "verdict": "partial",
+        "unsupported": [
+          "依赖清单是否写全：资料[1]只讲依赖分层与选库原则，并未说明依赖清单写全与换机装不上依赖的关系",
+          "环境变量和 PATH 是否配好：资料[6]只给出项目级 .env 配置方式，并未说明 PATH 配置与换机装不上依赖的因果关系"
+        ],
+        "reason": "答案的总体结论（环境未随代码迁移、安装过程应可重复）有资料[2]支持，但两条排查方向把资料内容扩展为换机装依赖失败的原因，属于无依据推断；依赖分层与 .env 配置本身有出处，但被用来支撑资料未涉及的因果关系。"
+      },
+      {
+        "id": "s041",
+        "q": "跨境业务里商品、数据和决策这三条线怎么串成一条完整可追溯的链路？",
+        "verdict": "partial",
+        "unsupported": [
+          "资料并未将「商品、数据、决策」三条线作为一条链路来论述，答案自行把「商品、库存、订单、单据、金额各有唯一口径」对应到「商品线」，把「AI 给结论、人来拍板、每一步留痕」对应到「数据/决策线」，这种对应关系是答案的推断，资料中没有明确支持",
+          "答案称「每个数都带表名、主键和快照版本，可追溯；数值部分完全确定，只有措辞在变」，资料[1]的表格确实支持这一点，但该表述被用来回答「三条线怎么串成一条完整可追溯的链路」，资料并未把可追溯性明确归为「三条线串联」的结果"
+        ],
+        "reason": "答案引用的唯一口径、Agent 在链路中间、工具算数、仿真走真实 service、四条跨境差异进表结构等事实均有资料支持，且答案开头也承认资料没有把三条线单独命名成一条链路。但答案把资料中的若干做法重新组织成「商品、数据、决策三条线」的对应关系，这一映射是答案自行构建的，资料未明确支持；因此属于有支持的结论但存在无依据扩展，判 partial。"
+      },
+      {
+        "id": "s044",
+        "q": "AI 得出的结论在写入数据库之前要经过哪些检查环节？",
+        "verdict": "partial",
+        "unsupported": [],
+        "reason": "资料中没有直接说明「AI 结论写入数据库前」的检查流程，答案对此作了明确说明，并引用了资料中相关的校验做法（数字回查、人工确认、建议标注、时效性校验、知识库入库流程），这些引用均有资料支持。但答案未直接回答「写入数据库前」的检查环节，属于对问题的部分回应，且相关做法并非针对写入数据库场景，因此判定为 partial。"
+      },
+      {
+        "id": "s059",
+        "q": "为什么很多AI项目失败不是因为技术不行，而是团队协作出了问题？",
+        "verdict": "partial",
+        "unsupported": [
+          "资料并未说明“很多AI项目失败”这一总体结论，也未将失败原因归结为“团队协作出了问题”；资料[2]讲的是时间分配与问题定义/数据的重要性，[4]讲的是AI编程的责任归属风险，[6]讲的是Owner机制，均未直接支持“失败不是因为技术不行而是团队协作问题”这一因果判断"
+        ],
+        "reason": "答案引用的三处资料内容本身有依据，但问题问的是“为什么很多AI项目失败不是因为技术不行，而是团队协作出了问题”，资料中没有关于项目失败总体归因的论述，答案将时间分配、责任归属、Owner机制拼合为对问题的回答，属于超出资料的推断，结论表述过强。"
+      },
+      {
+        "id": "s072",
+        "q": "怎么用一条命令同时管理 AI 应用里的应用、数据库、向量库和反向代理？",
+        "verdict": "partial",
+        "unsupported": [],
+        "reason": "答案正确指出资料未直接给出“一条命令”的具体写法，并如实转述了资料中的相关事实（服务名访问、depends_on 局限、反向代理缓冲、pgvector 合并）。但问题要求回答如何用一条命令同时管理这些组件，答案未给出任何可操作的命令或编排方案，仅罗列线索并声明未找到，属于遗漏关键点，因此为 partial。"
+      },
+      {
+        "id": "s106",
+        "q": "为什么很多 AI 应用项目不是败在单点技术，而是卡在环节之间的衔接上？",
+        "verdict": "partial",
+        "unsupported": [
+          "资料并未直接给出「很多 AI 应用项目不是败在单点技术，而是卡在环节之间的衔接上」这一结论或统计；答案虽已声明资料没有该统计结论，但随后仍以「衔接」为主线组织回答，并暗示资料支持该判断",
+          "「先把链路七段和交接面画出来，再给每段配一个数字，先保证最短路径能上线」属于把资料中的链路设计步骤拼成行动建议，资料没有将其作为针对「衔接问题」的解决方案"
+        ],
+        "reason": "答案引用的交接面、失败样例、时间分配、交付成本等内容均有资料依据，且主动说明资料没有直接统计结论，这点是诚实的。但问题本身预设了「很多项目败在环节衔接」这一判断，资料并未支持该因果结论；答案用链路设计、流程、成本三方面材料间接支撑这一预设，并给出资料未明确支持的行动建议，因此属于部分支持。"
+      },
+      {
+        "id": "s109",
+        "q": "怎么才能保证线上变更出问题时可以安全地退回来？",
+        "verdict": "partial",
+        "unsupported": [],
+        "reason": "答案列出的每条做法都能在资料[1][4][5][6]中找到依据，且明确说明资料未提供通用回滚预案，没有编造事实。但问题问的是如何保证线上变更出问题时能安全退回，答案主要罗列了兼容性设计、发布后监控、下线通知、gh-ost 中止和切表校验等动作，这些并非完整的回滚方案；答案自己也承认资料缺少通用回滚预案，因此只部分回答了问题。"
+      },
+      {
+        "id": "s112",
+        "q": "我刚装好 Git，第一次使用前需要做哪些配置才能少踩坑？",
+        "verdict": "partial",
+        "unsupported": [
+          "答案开头称需要处理「身份」配置，但资料中并未给出任何关于 user.name / user.email 等身份配置的内容，属于无依据扩展"
+        ],
+        "reason": "验证安装、HTTPS/PAT、SSH、三个新手坑以及 Git 与 GitHub 的区别均有资料支持，且回答了问题；但答案声称要处理「身份」配置，资料中并无对应内容，属于无依据扩展，故为 partial。"
+      },
+      {
+        "id": "x09",
+        "q": "模型网关和可观测性分别解决什么问题？",
+        "verdict": "partial",
+        "unsupported": [],
+        "reason": "模型网关部分的关键事实均有资料支持（[2][4][3][1]）。但问题同时询问可观测性，答案明确说明资料未涉及该概念，仅以网关的审计与计量职责作近似关联，未真正回答可观测性解决什么问题，属于遗漏问题的一半，故为 partial。"
+      }
+    ]
+  },
+  "human_review": {
+    "n": 20,
+    "pass": 5,
+    "partial": 14,
+    "fail": 1
+  },
+  "notes": [
+    "judge 使用同模型自评，结论仅作筛查，不能替代人工评审"
+  ]
+}

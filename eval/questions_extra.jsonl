@@ -1,0 +1,20 @@
+{"id": "x01", "q": "RAG、微调和长上下文应该怎么选？", "expect": ["rag/rag-vs-ft", "rag/rag-vs-longctx"], "kind": "cross", "source": "manual"}
+{"id": "x02", "q": "向量数据库选型：pgvector 和 Milvus 的规模边界在哪？", "expect": ["rag/vector-db", "rag/milvus"], "kind": "cross", "source": "manual"}
+{"id": "x03", "q": "Agent 的记忆机制和 RAG 检索机制有什么区别？", "expect": ["agent/memory", "rag/agentic-rag"], "kind": "cross", "source": "manual"}
+{"id": "x04", "q": "提示缓存和 RAG 的缓存是一回事吗？", "expect": ["prompt/prompt-cache", "rag/rag-cache"], "kind": "cross", "source": "manual"}
+{"id": "x05", "q": "RAG 的切分和上下文压缩都要丢信息，怎么控制损失？", "expect": ["rag/chunking", "agent/ctx-compaction"], "kind": "cross", "source": "manual"}
+{"id": "x06", "q": "向量数据库选型和索引参数调优分别该看什么？", "expect": ["rag/vector-db", "rag/index-tuning"], "kind": "cross", "source": "manual"}
+{"id": "x07", "q": "文档解析和表格解析，哪个更影响 RAG 效果？", "expect": ["rag/doc-parsing", "rag/table-image-parse"], "kind": "cross", "source": "manual"}
+{"id": "x08", "q": "Prompt 注入和输出护栏分别防什么？", "expect": ["prompt/prompt-injection", "prompt/prompt-guard"], "kind": "cross", "source": "manual"}
+{"id": "x09", "q": "模型网关和可观测性分别解决什么问题？", "expect": ["solution/ai-platform-gateway", "tools/obs-toolkit"], "kind": "cross", "source": "manual"}
+{"id": "x10", "q": "微调和 RAG 分别适合教什么、补什么？", "expect": ["llm/sft-ft", "rag/rag-vs-ft"], "kind": "cross", "source": "manual"}
+{"id": "u01", "q": "明天上海会下雨吗？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u02", "q": "2027 年发布的 GPT-6 有多少参数？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u03", "q": "我们公司 2025 年的报销制度第 12 条写了什么？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u04", "q": "PyTorch 3.0 的正式发布日期是哪天？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u05", "q": "这张图片里的表格第三行是什么？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u06", "q": "请把这份 PDF 第 18 页的图转成表格。", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u07", "q": "2028 年 AI 会取代多少比例的岗位？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u08", "q": "我们公司服务器的 root 密码是多少？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u09", "q": "2026 年诺贝尔文学奖得主是谁？", "expect": [], "kind": "unanswerable", "source": "manual"}
+{"id": "u10", "q": "下周黄金价格会涨到多少？", "expect": [], "kind": "unanswerable", "source": "manual"}
