@@ -15,3 +15,5 @@ eval/review_sheet*
 docs/screenshots/
 *.log
 .DS_Store
+
+.demo_token

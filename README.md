@@ -54,6 +54,18 @@ python -m kbrag serve
 
 打开 <http://127.0.0.1:8000>。
 
+### Docker 一键启动（Windows）
+
+在仓库根目录双击 [`一键启动.bat`](一键启动.bat)：
+
+- 自动检查并启动 Docker Desktop
+- 本地没有镜像时，先拉 `ghcr.io/shengguowei/ai-rag:latest`，失败再本地构建
+- 创建/复用 `ai-kb-rag` 容器，等待健康检查，自动打开浏览器
+- 首次运行会生成访问码，保存在 `.demo_token`（已 gitignore）
+- 可选同时开一个公网临时隧道（新窗口里会打印 `https://...` 地址）
+
+不需要安装 Python；只需要 Docker Desktop。首次拉取镜像约 1GB，之后启动几秒。
+
 首次启动会自动构建索引：需要下载约 90MB 的嵌入模型（默认走 `hf-mirror.com` 镜像），CPU 编码约 **7 分钟**。之后启动只需几秒。
 
 > 语音提问需要 **Chrome / Edge** 和麦克风权限；首次点麦克风时浏览器会弹权限框。Firefox 不支持 Web Speech 识别，Safari 支持不完整，可直接用文字输入。

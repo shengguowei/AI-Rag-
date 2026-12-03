@@ -8,3 +8,5 @@ data/index/
 .pytest_cache/
 *.log
 .DS_Store
+
+.demo_token
