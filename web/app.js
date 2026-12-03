@@ -59,6 +59,9 @@
     toast._timer = setTimeout(() => el.classList.add("hidden"), 3200);
   }
 
+  const demoFromUrl = new URLSearchParams(location.search).get("demo");
+  if (demoFromUrl) sessionStorage.setItem("demo_token", demoFromUrl.trim());
+
   async function apiFetch(url, options) {
     const opts = options || {};
     const headers = new Headers(opts.headers || {});

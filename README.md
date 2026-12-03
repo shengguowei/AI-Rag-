@@ -150,6 +150,12 @@ DEMO_MODE=1               # 关闭 /docs
 TRUST_PROXY=1             # 在 Caddy/Nginx 后面时设 1
 ```
 
+分享链接可以直接带访问码，访客打开后会自动写入 `sessionStorage`，不用手输：
+
+```text
+https://your-demo.example.com/?demo=your-code
+```
+
 Hugging Face Spaces 选 Docker Space，配好 Secret/Variable 即可；完整步骤、离线镜像、上线检查清单见 [`docs/DEPLOY.md`](docs/DEPLOY.md)。
 
 > 麦克风只在 `localhost` 或 HTTPS 下可用；局域网 `http://IP:8000` 会被浏览器禁用。
