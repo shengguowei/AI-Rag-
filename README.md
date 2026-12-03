@@ -62,7 +62,7 @@ python -m kbrag serve
 
 在仓库根目录双击 [`一键启动.bat`](一键启动.bat)：
 
-- 自动检查并启动 Docker Desktop
+- 自动检查并启动 Docker Desktop；没装会询问是否通过 winget 自动安装
 - 本地没有镜像时，先拉 `ghcr.io/shengguowei/ai-rag:latest`，失败再本地构建
 - 创建/复用 `ai-kb-rag` 容器，等待健康检查，自动打开浏览器
 - 首次运行会生成访问码，保存在 `.demo_token`（已 gitignore）

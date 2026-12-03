@@ -9,47 +9,49 @@ echo   AI 知识库 RAG - Docker 一键启动
 echo ==========================================
 echo.
 
+if exist "%ProgramFiles%\Docker\Docker\resources\bin\docker.exe" set "PATH=%ProgramFiles%\Docker\Docker\resources\bin;%PATH%"
 where docker >nul 2>nul
-if errorlevel 1 (
-    echo [错误] 未找到 Docker，请先安装 Docker Desktop。
-    pause
-    exit /b 1
-)
+if not errorlevel 1 goto docker_ready_check
 
+echo [提示] 未检测到 Docker。
+set /p INSTALL_DOCKER=是否自动安装 Docker Desktop? 需要管理员权限，可能需要重启 [y/N]:
+if /i not "!INSTALL_DOCKER!"=="y" goto docker_missing
+
+echo [提示] 正在安装 Docker Desktop...
+powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\install-docker.ps1"
+if errorlevel 1 goto docker_install_failed
+if exist "%ProgramFiles%\Docker\Docker\resources\bin\docker.exe" set "PATH=%ProgramFiles%\Docker\Docker\resources\bin;%PATH%"
+
+:docker_ready_check
 docker info >nul 2>nul
-if errorlevel 1 (
-    echo [提示] Docker 未运行，正在尝试启动 Docker Desktop...
-    if exist "%ProgramFiles%\Docker\Docker\Docker Desktop.exe" (
-        start "" "%ProgramFiles%\Docker\Docker\Docker Desktop.exe"
-    ) else (
-        echo [错误] 找不到 Docker Desktop，请手动启动 Docker 后重试。
-        pause
-        exit /b 1
-    )
-    set /a tries=0
-    :wait_docker
-    timeout /t 3 /nobreak >nul
-    docker info >nul 2>nul
-    if errorlevel 1 (
-        set /a tries+=1
-        if !tries! GEQ 40 (
-            echo [错误] Docker 启动超时，请手动打开 Docker Desktop。
-            pause
-            exit /b 1
-        )
-        goto wait_docker
-    )
-)
+if not errorlevel 1 goto docker_ready
+
+echo [提示] Docker 未运行，正在尝试启动 Docker Desktop...
+if not exist "%ProgramFiles%\Docker\Docker\Docker Desktop.exe" goto docker_missing
+start "" "%ProgramFiles%\Docker\Docker\Docker Desktop.exe"
+set /a tries=0
+
+:wait_docker
+timeout /t 3 /nobreak >nul
+docker info >nul 2>nul
+if not errorlevel 1 goto docker_ready
+set /a tries+=1
+if !tries! GEQ 40 goto docker_timeout
+goto wait_docker
+
+:docker_ready
 echo [OK] Docker 已运行
 echo.
 
 if not exist ".env" (
     echo [提示] 未找到 .env，已从 .env.example 复制。
     copy /y ".env.example" ".env" >nul
-    echo 请先在 .env 里填写 DEEPSEEK_API_KEY，保存后重新运行本文件。
-    notepad ".env"
-    pause
-    exit /b 1
+    echo 可以现在输入 DEEPSEEK_API_KEY；直接回车则先进入检索模式。
+    set /p KEY=API Key:
+    if defined KEY (
+        powershell -NoProfile -Command "(Get-Content '.env') -replace '^DEEPSEEK_API_KEY=.*','DEEPSEEK_API_KEY=!KEY!' | Set-Content '.env'"
+        echo [OK] 已写入 .env
+    )
 )
 
 set "TOKEN="
@@ -124,16 +126,12 @@ echo.
 
 echo [提示] 等待服务就绪...
 set /a health_tries=0
+
 :wait_health
 powershell -NoProfile -Command "try { $r = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:8080/api/health' -TimeoutSec 3; if ($r.StatusCode -eq 200) { exit 0 } } catch {}; exit 1" >nul 2>nul
 if not errorlevel 1 goto ready
 set /a health_tries+=1
-if !health_tries! GEQ 40 (
-    echo [错误] 服务启动超时。
-    echo 查看日志：docker logs --tail 60 ai-kb-rag
-    pause
-    exit /b 1
-)
+if !health_tries! GEQ 40 goto health_failed
 timeout /t 2 /nobreak >nul
 goto wait_health
 
@@ -168,3 +166,32 @@ if /i "%AI_KB_NO_PAUSE%"=="1" goto end_no_pause
 pause
 :end_no_pause
 endlocal
+exit /b 0
+
+:docker_missing
+echo.
+echo [错误] 需要 Docker Desktop 才能一键启动。
+echo 下载地址: https://www.docker.com/products/docker-desktop/
+echo 安装后重新双击本文件即可。
+pause
+exit /b 1
+
+:docker_install_failed
+echo.
+echo [错误] Docker Desktop 自动安装失败或需要重启。
+echo 请手动安装/重启 Docker Desktop 后重新双击本文件。
+pause
+exit /b 1
+
+:docker_timeout
+echo.
+echo [错误] Docker 启动超时，请手动打开 Docker Desktop。
+pause
+exit /b 1
+
+:health_failed
+echo.
+echo [错误] 服务启动超时。
+echo 查看日志：docker logs --tail 60 ai-kb-rag
+pause
+exit /b 1
