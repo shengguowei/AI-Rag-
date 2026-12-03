@@ -17,3 +17,5 @@ docs/screenshots/
 .DS_Store
 
 .demo_token
+
+demo/

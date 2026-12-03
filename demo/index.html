@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 知识库 · 在线演示</title>
+<meta name="description" content="静态快照在线演示：浏览器直接检索 AI 知识库，答案带引用；完整任意提问请用 Docker 版。">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="logo">KB</span>
+      <span class="brand-text">
+        <strong>AI 知识库</strong>
+        <em>Online Snapshot</em>
+      </span>
+    </a>
+    <div class="top-right">
+      <span class="pill" id="pillLlm"><i class="dot"></i><span>检测中</span></span>
+      <span class="pill ghost" id="pillStats">加载中…</span>
+    </div>
+  </header>
+
+  <div class="demo-note">
+    <strong>在线演示是静态快照</strong>
+    <span>已录制 <b id="snapCount">…</b> 个真实回答，点下面问题直接看；未录制的问题会明确提示。完整任意提问请用仓库里的 Docker 版。</span>
+    <a href="https://github.com/shengguowei/AI-Rag-" target="_blank" rel="noopener">GitHub 仓库</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>问知识库，答案带出处。</h1>
+        <p>浏览器内直接打开 · 真实回答快照 · 引用可核对 · 语音朗读</p>
+      </div>
+
+      <form id="askForm" class="askbar">
+        <span class="ask-icon" aria-hidden="true">⌕</span>
+        <input id="q" name="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="试试：pgvector 的索引类型怎么选？"
+               aria-label="输入问题，也可以点麦克风说话">
+        <button type="button" id="micBtn" class="mic-btn" title="点击语音提问" aria-label="语音提问">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path>
+          </svg>
+        </button>
+        <button type="submit" id="askBtn">提问 <kbd>↵</kbd></button>
+      </form>
+
+      <div id="voiceStatus" class="voice-status hidden" aria-live="polite">
+        <span class="wave"><i></i><i></i><i></i><i></i></span>
+        <span id="voiceText">我在听，请慢慢说。</span>
+      </div>
+
+      <div id="micHelp" class="mic-help hidden" role="alert">
+        <div class="mic-help-head">
+          <strong>麦克风被浏览器拦住了</strong>
+          <button type="button" id="micHelpClose" aria-label="关闭">关闭</button>
+        </div>
+        <p id="micHelpMsg">按下面三步恢复，通常 30 秒内能好：</p>
+        <ol>
+          <li>点地址栏左侧的图标（锁 / 设置）→「麦克风」→ 允许，然后刷新页面。</li>
+          <li>确认地址是 HTTPS 的 GitHub Pages 地址（或 localhost），不要用局域网 IP。</li>
+          <li>Windows：设置 → 隐私和安全性 → 麦克风，允许桌面应用访问，并确认 Chrome / Edge 已打开。</li>
+        </ol>
+      </div>
+
+      <div class="chips" id="chips" aria-label="示例问题"></div>
+
+      <div class="more-label">更多已录制问题</div>
+      <div class="chips more" id="snapshotQuestions" aria-label="更多已录制问题"></div>
+
+      <div class="filterbar">
+        <label class="field">分类
+          <select id="category"><option value="">全部</option></select>
+        </label>
+        <label class="field">难度
+          <select id="level">
+            <option value="">全部</option>
+            <option value="入门">入门</option>
+            <option value="进阶">进阶</option>
+            <option value="实战">实战</option>
+          </select>
+        </label>
+        <div class="seg" id="modeSeg" role="group" aria-label="检索模式">
+          <button type="button" data-mode="hybrid" class="on">混合检索</button>
+          <button type="button" data-mode="bm25">仅关键词</button>
+        </div>
+        <label class="switch" title="回答后自动用温柔的语气朗读">
+          <input type="checkbox" id="autoRead" checked>
+          <span class="track"><i></i></span>
+          <span>温柔朗读</span>
+        </label>
+        <span class="hint" id="filterHint">BM25 + 向量 + RRF</span>
+      </div>
+    </section>
+
+    <div id="notice" class="notice hidden"></div>
+
+    <section id="intro" class="intro">
+      <div class="stat-row">
+        <div class="stat"><b id="statChunks">—</b><span>检索片段</span></div>
+        <div class="stat"><b id="statTopics">—</b><span>知识条目</span></div>
+        <div class="stat"><b id="statCats">—</b><span>分类</span></div>
+        <div class="stat" id="statEvalWrap" hidden><b id="statEval">—</b><span>hit@5</span></div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="fi">01</span>
+          <h3>结构感知切分</h3>
+          <p>按「小节」切，而不是按字数硬切；表格整块保留并重复表头，术语一条一块。</p>
+        </article>
+        <article class="feature">
+          <span class="fi">02</span>
+          <h3>混合召回</h3>
+          <p>BM25 抓专名与型号，向量抓语义改写，RRF 融合后再用 MMR 去重。</p>
+        </article>
+        <article class="feature">
+          <span class="fi">03</span>
+          <h3>引用与数字校验</h3>
+          <p>答案里的每个 <code>[n]</code> 回链到片段，数字必须能在原文中找到，否则降级。</p>
+        </article>
+      </div>
+
+      <div class="pipeline" aria-hidden="true">
+        <span>问题</span><i>→</i><span>BM25</span><i>+</i><span>向量</span><i>→</i><span>RRF / MMR</span><i>→</i><span>LLM</span><i>→</i><span>校验</span>
+      </div>
+    </section>
+
+    <section id="loading" class="loading hidden" aria-live="polite">
+      <div class="loading-card">
+        <div class="spinner"></div>
+        <div class="load-steps">
+          <span class="on">检索</span><i>→</i><span>生成</span><i>→</i><span>校验</span>
+        </div>
+        <p id="loadTip">正在混合检索…</p>
+      </div>
+    </section>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <article class="card answer-card">
+        <div class="answer-head">
+          <span id="modeBadge" class="badge">—</span>
+          <span id="checkBadge" class="badge ok">—</span>
+          <button type="button" id="speakBtn" class="speak-btn hidden" title="朗读回答">🔊 朗读</button>
+          <span class="grow"></span>
+          <span id="timing" class="timing"></span>
+        </div>
+        <div id="answerBody" class="prose"></div>
+        <div id="checkPanel" class="check-panel"></div>
+      </article>
+
+      <aside class="card sources">
+        <div class="sources-head">
+          <h2>资料来源</h2>
+          <span id="srcCount" class="muted"></span>
+        </div>
+        <div id="sourceList" class="source-list"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>数据：AI 全栈知识库 · 2026-11</span>
+    <span class="dot-sep">·</span>
+    <span>本地运行，资料不出机</span>
+    <span class="dot-sep">·</span>
+    <span>语音提问 · 温柔朗读</span>
+    <span class="dot-sep">·</span>
+    <span>生成模型可选 DeepSeek / Qwen / Ollama</span>
+  </footer>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="./snapshot.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
