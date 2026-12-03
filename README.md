@@ -35,6 +35,7 @@
 | 语音提问 | 浏览器 `SpeechRecognition`（zh-CN）→ 文本 → 同一套检索/生成/校验 |
 | 温柔朗读 | `tone=gentle` 提示词 + `SpeechSynthesis` 中文女声；可自动读、可停止 |
 | 访问控制 | `DEMO_TOKEN` 访问码 + 单 IP 20 次/分 + 每日 300 次；`DEMO_MODE=1` 关闭 `/docs` |
+| API 设置 | 页面右上角「⚙ API 设置」填 Base URL / 模型 / Key，保存前先调一次模型验证，成功才切换 |
 | 可观测 | 每次返回检索/生成耗时、命中片段、dense/BM25/RRF 分数 |
 
 ## 快速开始
@@ -57,6 +58,8 @@ python -m kbrag serve
 ```
 
 打开 <http://127.0.0.1:8000>。
+
+右上角有 **「⚙ API 设置」**：填写 Base URL、模型名、API Key，点「保存并验证」。后端会先发一次最小模型请求（大约 1 秒），成功后才替换当前配置；本地运行时还会写回 `.env`，Docker 未挂载 `.env` 时只在当前进程生效。Key 不会返回前端。
 
 ### Docker 一键启动（Windows）
 

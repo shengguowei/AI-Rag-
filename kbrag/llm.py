@@ -71,6 +71,60 @@ class LLM:
         timeout = httpx.Timeout(self.cfg.timeout, connect=10.0)
         return httpx.post(self._endpoint(), headers=headers, json=payload, timeout=timeout)
 
+    def update(self, *, base_url: str, model: str, api_key: str) -> None:
+        self.cfg.base_url = base_url.rstrip("/")
+        self.cfg.model = model
+        self.cfg.api_key = api_key
+
+    def test_connection(self, *, base_url: str, model: str, api_key: str) -> dict:
+        """用最小请求验证新配置；不修改当前配置，失败时抛 LLMError。"""
+        base = (base_url or "").rstrip("/")
+        endpoint = base if base.endswith("/chat/completions") else base + "/chat/completions"
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": "你是一个连接测试助手。"},
+                {"role": "user", "content": "只回复两个字：正常"},
+            ],
+            "temperature": 0,
+            "max_tokens": 8,
+        }
+        started = time.perf_counter()
+        try:
+            response = httpx.post(
+                endpoint,
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                json=payload,
+                timeout=httpx.Timeout(30, connect=10.0),
+            )
+        except httpx.TimeoutException as exc:
+            raise LLMError("连接超时，请检查 Base URL 或网络", kind="timeout") from exc
+        except httpx.HTTPError as exc:
+            raise LLMError(f"网络连接失败：{exc}", kind="connection") from exc
+
+        if response.status_code >= 400:
+            detail = response.text[:240].replace("\n", " ")
+            kind = "auth" if response.status_code in (401, 403) else (
+                "rate_limit" if response.status_code == 429 else "api"
+            )
+            raise LLMError(f"HTTP {response.status_code}：{detail}", kind=kind)
+
+        try:
+            data = response.json()
+        except ValueError as exc:
+            raise LLMError("返回不是 JSON，可能 Base URL 不是 OpenAI 兼容接口", kind="api") from exc
+        try:
+            reply = data["choices"][0]["message"]["content"] or ""
+        except (KeyError, IndexError, TypeError) as exc:
+            raise LLMError("返回结构不含 choices[0].message.content", kind="api") from exc
+
+        return {
+            "reply": str(reply).strip()[:80],
+            "latency_ms": round((time.perf_counter() - started) * 1000),
+            "usage": data.get("usage") or {},
+            "model": data.get("model") or model,
+        }
+
     def chat_json(self, system: str, user: str, *, temperature: float | None = None) -> LLMResult:
         if not self.ready:
             raise LLMError("未配置 API Key", kind="no_key")

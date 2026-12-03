@@ -230,10 +230,112 @@
   }
 
   // ---------------------------------------------------------------- init
+  function setupSettings() {
+    const modal = $("#settingsModal");
+    const button = $("#settingsBtn");
+    if (!modal || !button) return;
+    const base = $("#setBase");
+    const model = $("#setModel");
+    const key = $("#setKey");
+    const status = $("#settingsStatus");
+    const save = $("#settingsSave");
+
+    function showStatus(text, kind) {
+      status.textContent = text;
+      status.className = "settings-status" + (kind ? " " + kind : "");
+    }
+    function close() {
+      modal.classList.add("hidden");
+    }
+    async function open() {
+      showStatus("");
+      key.value = "";
+      try {
+        const res = await fetch("/api/settings");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        base.value = data.base_url || "";
+        model.value = data.model || "";
+        key.placeholder = data.has_key
+          ? "已保存（尾号 " + data.key_hint + "），留空不修改"
+          : "sk-...";
+        modal.classList.remove("hidden");
+        setTimeout(() => base.focus(), 50);
+      } catch (err) {
+        toast("读取 API 设置失败：" + err.message);
+      }
+    }
+    async function saveSettings() {
+      const payload = {
+        base_url: base.value.trim(),
+        model: model.value.trim(),
+        api_key: key.value.trim(),
+      };
+      if (!payload.base_url || !payload.model) {
+        showStatus("Base URL 和模型名不能为空", "bad");
+        return;
+      }
+      save.disabled = true;
+      showStatus("正在调用一次模型验证…");
+      try {
+        const res = await fetch("/api/settings/llm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        let data = {};
+        try { data = await res.json(); } catch (err) { data = {}; }
+        if (!res.ok) {
+          const detail = data.detail;
+          const message = detail && typeof detail === "object" ? detail.message : detail;
+          showStatus(message || "验证失败", "bad");
+          return;
+        }
+        const name = data.model || payload.model;
+        showStatus(
+          "连接成功 · " + name + " · " + data.latency_ms + "ms" +
+          " · 回复「" + (data.reply || "OK") + "」" +
+          (data.persisted ? " · 已写入 .env" : " · 仅当前进程"),
+          "ok"
+        );
+        const pill = $("#pillLlm");
+        if (pill) {
+          pill.classList.add("on");
+          const span = pill.querySelector("span");
+          if (span) span.textContent = "LLM · " + name;
+        }
+        toast("接入成功 · " + name + " · " + data.latency_ms + "ms");
+        setTimeout(close, 1400);
+      } catch (err) {
+        showStatus("验证失败：" + err.message, "bad");
+      } finally {
+        save.disabled = false;
+      }
+    }
+
+    button.addEventListener("click", open);
+    $("#settingsClose").addEventListener("click", close);
+    $("#settingsCancel").addEventListener("click", close);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.classList.contains("hidden")) close();
+    });
+    save.addEventListener("click", saveSettings);
+    key.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        saveSettings();
+      }
+    });
+  }
+
   async function init() {
     wireEvents();
     setupSpeech();
     setupVoice();
+    setupSettings();
     try {
       const res = await apiFetch("/api/meta");
       if (!res.ok) throw new Error("HTTP " + res.status);

@@ -19,6 +19,7 @@
       </span>
     </a>
     <div class="top-right">
+      <button type="button" id="settingsBtn" class="settings-btn" title="设置大模型 API">⚙ API 设置</button>
       <span class="pill" id="pillLlm"><i class="dot"></i><span>检测中</span></span>
       <span class="pill ghost" id="pillStats">加载中…</span>
     </div>
@@ -167,6 +168,36 @@
     <span>生成模型可选 DeepSeek / Qwen / Ollama</span>
   </footer>
 </div>
+<div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h3 id="settingsTitle">接入大模型</h3>
+        <p>保存前会先调用一次模型验证，成功后才切换当前配置。</p>
+      </div>
+      <button type="button" id="settingsClose" class="modal-close" aria-label="关闭">×</button>
+    </div>
+
+    <label class="set-field">Base URL
+      <input id="setBase" type="url" placeholder="https://api.deepseek.com" autocomplete="off">
+    </label>
+    <label class="set-field">模型
+      <input id="setModel" type="text" placeholder="deepseek-chat" autocomplete="off">
+    </label>
+    <label class="set-field">API Key
+      <input id="setKey" type="password" placeholder="sk-..." autocomplete="new-password">
+    </label>
+
+    <p class="settings-hint">Key 只写入本机 .env，不会返回前端；Docker 未挂载 .env 时仅当前进程生效。</p>
+    <div id="settingsStatus" class="settings-status"></div>
+
+    <div class="modal-actions">
+      <button type="button" id="settingsCancel" class="btn-ghost">取消</button>
+      <button type="button" id="settingsSave" class="btn-primary">保存并验证</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden" role="status"></div>
 <script src="/static/app.js"></script>
 </body>
