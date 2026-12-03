@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -9,6 +10,17 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def default_env_file() -> Path:
+    """开发时用仓库根 .env；打包后写到用户目录，避免安装目录只读。"""
+    override = os.getenv("AI_KB_ENV_FILE")
+    if override:
+        return Path(override)
+    if getattr(sys, "frozen", False):
+        # one-folder 安装包：程序目录本身可写（安装器按当前用户安装）
+        return Path(sys.executable).resolve().parent / ".env"
+    return ROOT / ".env"
 
 
 def _env(*names: str) -> str | None:
@@ -85,6 +97,7 @@ class Config:
     chunks_path: Path
     index_dir: Path
     source_build: Path | None
+    env_file: Path
     embedding: EmbeddingConfig
     retrieval: RetrievalConfig
     llm: LLMConfig
@@ -99,11 +112,12 @@ class Config:
 
 
 def load_config(path: str | Path | None = None, *, load_dotenv_file: bool = True) -> Config:
+    env_file = default_env_file()
     if load_dotenv_file:
         try:
             from dotenv import load_dotenv
 
-            load_dotenv(ROOT / ".env", override=False)
+            load_dotenv(env_file, override=False)
         except Exception:  # pragma: no cover - dotenv is optional at runtime
             pass
 
@@ -137,6 +151,7 @@ def load_config(path: str | Path | None = None, *, load_dotenv_file: bool = True
         chunks_path=chunks_path if chunks_path.is_absolute() else root / chunks_path,
         index_dir=index_dir if index_dir.is_absolute() else root / index_dir,
         source_build=source_build,
+        env_file=env_file,
         embedding=EmbeddingConfig(
             model=emb.get("model", EmbeddingConfig.model),
             cache_dir=emb.get("cache_dir", EmbeddingConfig.cache_dir),

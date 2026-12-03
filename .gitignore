@@ -10,3 +10,6 @@ data/index/
 .DS_Store
 
 .demo_token
+dist/
+build/
+jieba.cache

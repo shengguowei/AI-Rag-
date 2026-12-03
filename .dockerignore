@@ -19,3 +19,7 @@ docs/screenshots/
 .demo_token
 
 demo/
+dist/
+build/
+packaging/
+*.spec

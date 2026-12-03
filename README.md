@@ -61,11 +61,20 @@ python -m kbrag serve
 
 右上角有 **「⚙ API 设置」**：填写 Base URL、模型名、API Key，点「保存并验证」。后端会先发一次最小模型请求（大约 1 秒），成功后才替换当前配置；本地运行时还会写回 `.env`，Docker 未挂载 `.env` 时只在当前进程生效。Key 不会返回前端。
 
+### Windows 安装包（无需 Python / Docker）
+
+打包产物：
+
+- `AIKB-Setup.exe`：一键安装（per-user），装完自动启动
+- `AI知识库-portable.zip`：免安装，解压后双击 `AI知识库.exe`
+
+两者都内置索引和嵌入模型，首次启动不下载。它们体积较大（安装包约 114MB、ZIP 约 147MB），不提交到 Git；构建方法见 [`packaging/README.md`](packaging/README.md)。
+
+> exe 未做代码签名，Windows SmartScreen / 企业 AppLocker 可能提示或拦截；被拦时用便携 ZIP，或把安装包移到纯 ASCII 路径（如 `D:\`、`C:\Users\Public`）再运行。
+
 ### Docker 一键启动（Windows）
 
-在仓库根目录双击 [`一键启动.bat`](一键启动.bat)：
-
-- 自动检查并启动 Docker Desktop；没装会询问是否通过 winget 自动安装
+在仓库根目录双击 [`一键启动.bat`](一键启动.bat)：- 自动检查并启动 Docker Desktop；没装会询问是否通过 winget 自动安装
 - 本地没有镜像时，先拉 `ghcr.io/shengguowei/ai-rag:latest`，失败再本地构建
 - 创建/复用 `ai-kb-rag` 容器，等待健康检查，自动打开浏览器
 - 首次运行会生成访问码，保存在 `.demo_token`（已 gitignore）

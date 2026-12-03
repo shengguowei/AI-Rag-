@@ -42,11 +42,11 @@ class LLMSettingsRequest(BaseModel):
     api_key: str | None = Field(default=None, max_length=300)
 
 
-def save_llm_env(root, *, base_url: str, model: str, api_key: str) -> bool:
+def save_llm_env(path, *, base_url: str, model: str, api_key: str) -> bool:
     """把设置写回本地 .env；Docker 容器只读或不挂载时返回 False。"""
-    path = root / ".env"
     managed = {"LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY"}
     try:
+        path.parent.mkdir(parents=True, exist_ok=True)
         lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
         kept = []
         for line in lines:
@@ -190,7 +190,7 @@ def create_app(cfg: Config, *, build_if_missing: bool = True) -> FastAPI:
             raise HTTPException(status_code=400, detail={"kind": exc.kind, "message": str(exc)}) from exc
 
         app.state.pipe.llm.update(base_url=base, model=model, api_key=key)
-        persisted = save_llm_env(cfg.root, base_url=base, model=model, api_key=key)
+        persisted = save_llm_env(cfg.env_file, base_url=base, model=model, api_key=key)
         app.state.meta["llm"] = {"ready": True, "model": model}
         return {
             "ok": True,
